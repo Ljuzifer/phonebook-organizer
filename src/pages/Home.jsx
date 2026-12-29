@@ -4,6 +4,8 @@ import { Helmet, HelmetProvider } from 'react-helmet-async';
 import { Box } from 'components/GlobalStyle';
 import { HomeGlobalStyle } from './Home.styled';
 import { GiOldMicrophone } from 'react-icons/gi';
+
+
 export default function Home() {
   // const { isLoggedIn } = useAuth();
 
