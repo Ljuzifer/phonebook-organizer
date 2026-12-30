@@ -10,14 +10,34 @@ export const TaskThumb = styled.div`
   transition: transform 800ms cubic-bezier(0.4, 0, 0.2, 1);
 
   &:hover {
-    transform: scale(1.08);
+    transform: scale(1.04);
+    b {
+    color: #475569;
+    }
   }
+`;
+
+export const TaskToggle = styled.label`
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
 `;
 
 export const Text = styled.b`
   text-align: initial;
   margin-top: 0;
   margin-bottom: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-decoration: ${({ $completed }) =>
+    $completed ? 'line-through' : 'none'};
+
+  && {
+    color: ${({ $completed }) => ($completed ? '#475569' : '#000')};
+  }
 `;
 
 export const DelButton = styled.button`
@@ -39,8 +59,43 @@ export const DelButton = styled.button`
 `;
 
 export const Checkbox = styled.input`
-  margin-left: 8px;
-  width: 13px;
-  height: 13px;
+  appearance: none;
+  display: grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 18px;
+  margin: 0;
+  margin-left: 2px;
+  border: 2px outset #64748b;
+  border-radius: 10px;
+  background-color: #bcc1c6;
   cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+
+  &::after {
+    content: '';
+    width: 8px;
+    height: 4px;
+    border-bottom: 2px solid #bcc1c6;
+    border-left: 2px solid #bcc1c6;
+    transform: rotate(-45deg) scale(0);
+    transition: transform 120ms ease;
+  }
+
+  &:checked {
+    border-color: #475569;
+    background-color: #475569;
+  }
+
+  &:checked::after {
+    transform: rotate(-45deg) scale(1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+  }
 `;

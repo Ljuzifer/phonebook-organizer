@@ -2,6 +2,7 @@ import { styled } from 'styled-components';
 
 export const EditForm = styled.form`
   display: flex;
+  align-items: center;
   gap: 13px;
   background-color: rgba(202, 202, 202, 0.8);
   width: 100%;
@@ -27,13 +28,14 @@ export const EditForm = styled.form`
     color: white;
   }
 
-  input {
-    /* margin-top: 8px; */
+  textarea {
     width: 100%;
-    padding: 2px 13px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 13px;
     border-radius: 13px;
     outline: none;
-    /* text-align: center; */
-    /* background-color: rgba(255, 255, 255, 0); */
+    resize: vertical;
+    font: inherit;
   }
 `;

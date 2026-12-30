@@ -8,9 +8,12 @@ export const NavigationLink = styled(NavLink)`
   text-decoration: none;
   padding: 4px;
   font-weight: 700;
-  color: midnightblue;
-  border: 4px outset midnightblue;
-  background-color: lightgoldenrodyellow;
+  // color: midnightblue;
+  color: #1f2937;
+  // border: 4px outset midnightblue;
+    border: 4px outset #94A3B8;
+  // background-color: lightgoldenrodyellow;
+    background-color: #94A3B8;
   width: 122px;
   border-radius: 8px;
   padding-left: 8px;
@@ -22,8 +25,10 @@ export const NavigationLink = styled(NavLink)`
   &.active,
   &:hover,
   &:focus {
-    color: lightgoldenrodyellow;
-    background-color: midnightblue;
+    // color: lightgoldenrodyellow;
+    color: #F8FAFC;
+    // background-color: midnightblue;
+    background-color: #334155;
     transform: scale(1.08);
   }
 `;

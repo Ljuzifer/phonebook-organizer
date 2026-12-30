@@ -1,5 +1,11 @@
 import { useDispatch } from 'react-redux';
-import { Checkbox, DelButton, TaskThumb, Text } from './TaskItem.styled';
+import {
+  Checkbox,
+  DelButton,
+  TaskThumb,
+  TaskToggle,
+  Text,
+} from './TaskItem.styled';
 import { fetchDeleteTask, fetchToggleTask } from 'redux/tasks/operations';
 
 export default function TaskItem({ id, text, completed }) {
@@ -12,8 +18,17 @@ export default function TaskItem({ id, text, completed }) {
 
   return (
     <TaskThumb>
-      <Checkbox type="checkbox" checked={completed} onChange={handleToggle} />
-      <Text>{text}</Text>
+      <TaskToggle>
+        <Checkbox
+          type="checkbox"
+          checked={completed}
+          onChange={handleToggle}
+          aria-label={`Mark task "${text}" as ${
+            completed ? 'incomplete' : 'complete'
+          }`}
+        />
+        <Text $completed={completed}>{text}</Text>
+      </TaskToggle>
       <DelButton type="button" onClick={handleDelete}>
         Delete
       </DelButton>

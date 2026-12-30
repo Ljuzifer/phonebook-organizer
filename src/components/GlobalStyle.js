@@ -97,7 +97,8 @@ export const Box = styled.div`
   }
 
   b {
-    color: midnightblue;
+    color: #000;
+    // color: midnightblue;
     font-size: 15px;
   }
 `;
