@@ -8,7 +8,7 @@ export const NavigationLink = styled(NavLink)`
   text-decoration: none;
   padding: 4px;
   font-weight: 700;
-  color: midnightblue
+  color: midnightblue;
   border: 4px outset midnightblue;
   // background-color: lightgoldenrodyellow;
   background-color: green;
