@@ -6,6 +6,7 @@ import {
   fetchContacts,
   fetchDeleteContact,
   fetchEditContact,
+  fetchUpdateContactNote,
 } from './operations';
 
 // export const toastLoading = toast.loading('', { position: 'top-center' });
@@ -28,23 +29,13 @@ const handleFulfilled = (state, action) => {
   state.isLoading = false;
   state.error = null;
   state.items = action.payload;
-
-  // toast.dismiss(toastLoading);
-  toast.success(translate('common.success'), {
-    duration: 2800,
-    position: 'top-center',
-  });
 };
 
 const handleRejected = (state, action) => {
   state.isLoading = false;
   state.error = action.payload;
 
-  // toast.dismiss(toastLoading);
-  toast.error(state.error || translate('common.error'), {
-    duration: 2800,
-    position: 'top-center',
-  });
+  toast.error(state.error || translate('common.error'));
 };
 
 const handleAddFulfilled = (state, action) => {
@@ -57,11 +48,7 @@ const handleAddFulfilled = (state, action) => {
   //   items: [...state.items, action.payload],
   // };
 
-  // toast.dismiss(toastLoading);
-  toast.success(translate('contacts.added'), {
-    duration: 2800,
-    position: 'top-center',
-  });
+  toast.success(translate('contacts.added'));
   // return newState;
   // return { ...state, items: [...state.items, action.payload] };
 };
@@ -71,11 +58,7 @@ const handleDeleteFulfilled = (state, action) => {
   state.error = null;
   state.items = state.items.filter(item => item._id !== action.payload._id);
 
-  // toast.dismiss(toastLoading);
-  toast.success(translate('contacts.deleted'), {
-    duration: 2800,
-    position: 'top-center',
-  });
+  toast.success(translate('contacts.deleted'));
 
   // return {
   //   ...state,
@@ -105,6 +88,11 @@ const handleEditFulfilled = (state, action) => {
   // return newState;
 };
 
+const handleNoteFulfilled = (state, action) => {
+  handleEditFulfilled(state, action);
+  toast.success(translate('contacts.noteSaved'));
+};
+
 const contactsSlice = createSlice({
   name: 'contacts',
   initialState,
@@ -121,7 +109,10 @@ const contactsSlice = createSlice({
       .addCase(fetchDeleteContact.rejected, handleRejected)
       .addCase(fetchEditContact.pending, handlePending)
       .addCase(fetchEditContact.fulfilled, handleEditFulfilled)
-      .addCase(fetchEditContact.rejected, handleRejected);
+      .addCase(fetchEditContact.rejected, handleRejected)
+      .addCase(fetchUpdateContactNote.pending, handlePending)
+      .addCase(fetchUpdateContactNote.fulfilled, handleNoteFulfilled)
+      .addCase(fetchUpdateContactNote.rejected, handleRejected);
   },
 });
 

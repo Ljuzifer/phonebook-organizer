@@ -3,12 +3,10 @@ import { Box } from 'components/GlobalStyle';
 
 export const CalculatorBox = styled(Box)`
   box-sizing: border-box;
-  width: min(1040px, calc(100% - 32px));
+  width: 100%;
   padding: clamp(18px, 4vw, 36px);
 
   @media (max-width: 600px) {
-    width: calc(100% - 20px);
-    margin: 10px auto;
     padding: 16px;
   }
 `;

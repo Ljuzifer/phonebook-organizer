@@ -22,21 +22,13 @@ const handleFulfilled = (state, action) => {
   state.isLoading = false;
   state.error = null;
   state.items = action.payload;
-
-  toast.success(translate('common.success'), {
-    duration: 2800,
-    position: 'top-center',
-  });
 };
 
 const handleRejected = (state, action) => {
   state.isLoading = false;
   state.error = action.payload;
 
-  toast.error(state.error || translate('common.error'), {
-    duration: 2800,
-    position: 'top-center',
-  });
+  toast.error(state.error || translate('common.error'));
 };
 
 const handleAddFulfilled = (state, action) => {
@@ -44,10 +36,7 @@ const handleAddFulfilled = (state, action) => {
   state.error = null;
   state.items.push(action.payload);
 
-  toast.success(translate('tasks.added'), {
-    duration: 2800,
-    position: 'top-center',
-  });
+  toast.success(translate('tasks.added'));
 };
 
 const handleDeleteFulfilled = (state, action) => {
@@ -56,10 +45,7 @@ const handleDeleteFulfilled = (state, action) => {
 
   state.items = state.items.filter(item => item._id !== action.payload._id);
 
-  toast.success(translate('tasks.deleted'), {
-    duration: 2800,
-    position: 'top-center',
-  });
+  toast.success(translate('tasks.deleted'));
 };
 
 const handleToggleFulfilled = (state, action) => {
@@ -71,11 +57,7 @@ const handleToggleFulfilled = (state, action) => {
   }
 
   toast.success(
-    translate(task.completed ? 'tasks.completedToast' : 'tasks.incompleteToast'),
-    {
-    duration: 2800,
-    position: 'top-center',
-    }
+    translate(task.completed ? 'tasks.completedToast' : 'tasks.incompleteToast')
   );
 };
 

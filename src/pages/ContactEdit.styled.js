@@ -79,7 +79,7 @@ export const FormThumb = styled(Form)`
 export const GoBackLink = styled(Link)`
   display: flex;
   box-sizing: border-box;
-  width: min(780px, calc(100% - 32px));
+  width: 100%;
   min-height: 52px;
   align-items: center;
   justify-content: center;

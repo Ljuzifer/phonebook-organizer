@@ -53,11 +53,11 @@ export const LanguageControl = styled.div`
 
 export const LanguageButton = styled.button`
   display: grid;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 40px;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
   place-items: center;
-  padding: 3px;
+  padding: 2px;
   border: 1px solid #334155;
   border-radius: 50%;
   background: linear-gradient(
@@ -86,6 +86,13 @@ export const LanguageButton = styled.button`
     outline: 2px solid #1e293b;
     outline-offset: 2px;
   }
+
+  @media (max-width: 680px) {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+    padding: 3px;
+  }
 `;
 
 export const LanguageFlag = styled.span`
@@ -94,7 +101,7 @@ export const LanguageFlag = styled.span`
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border: 1px solid rgba(15, 23, 42, 0.6);
+  border: 0.5px solid rgba(15, 23, 42, 0.6);
   border-radius: 50%;
   background: ${({ $country }) =>
     $country === 'uk'

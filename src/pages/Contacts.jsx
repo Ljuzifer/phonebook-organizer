@@ -10,7 +10,12 @@ import Message from 'components/Message/Message';
 import { fetchContacts } from 'redux/contacts/operations';
 import { selectTotalContacts } from 'redux/contacts/selectors';
 import { Box } from 'components/GlobalStyle';
-import { ContactsGlobalStyle, ContactsDesk } from './Contacts.styled';
+import {
+  ContactDirectory,
+  ContactSidebar,
+  ContactsDesk,
+  ContactsGlobalStyle,
+} from './Contacts.styled';
 import { useLanguage } from 'i18n';
 // import { Toaster } from 'react-hot-toast';
 
@@ -32,8 +37,10 @@ export default function Contacts() {
 
         <h1>{t('contacts.appTitle')}</h1>
         <ContactsDesk>
-          <ContactForm />
-          <div>
+          <ContactSidebar>
+            <ContactForm />
+          </ContactSidebar>
+          <ContactDirectory>
             <h2>{t('contacts.heading')}</h2>
             <CountOfContacts />
             <Filter />
@@ -42,7 +49,7 @@ export default function Contacts() {
             ) : (
               <ContactList />
             )}
-          </div>
+          </ContactDirectory>
         </ContactsDesk>
         <ContactsGlobalStyle />
         {/* <Toaster /> */}

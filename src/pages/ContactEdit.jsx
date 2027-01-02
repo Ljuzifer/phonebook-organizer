@@ -6,7 +6,7 @@ import { ErrorMessage, Field, Formik } from 'formik';
 import { RiArrowLeftCircleFill } from 'react-icons/ri';
 import { fetchEditContact } from 'redux/contacts/operations';
 import { selectContacts } from 'redux/contacts/selectors';
-import { toast, Toaster } from 'react-hot-toast';
+import { toast } from 'react-hot-toast';
 import { Box } from 'components/GlobalStyle';
 import { ContactEditStyle, FormThumb, GoBackLink } from './ContactEdit.styled';
 import { contactSchema } from 'schemas/contactSchema';
@@ -23,18 +23,22 @@ export default function ContactEdit() {
 
   const currentContact = allContacts.find(contact => contact._id === contactId);
   const withoutCurrentContact = allContacts.filter(
-    contact => contact.name !== currentContact.name
+    contact => contact._id !== contactId
   );
 
   const initialValues = {
     name: currentContact ? currentContact.name : '',
     phone: currentContact ? currentContact.phone : '',
+    email: currentContact?.email ?? '',
+    avatarURL: currentContact?.avatarURL ?? '',
   };
 
-  const handleSubmit = values => {
+  const handleSubmit = async values => {
     const updatedContact = {
       name: values.name,
       phone: values.phone,
+      email: values.email.trim(),
+      avatarURL: values.avatarURL.trim(),
       contactId,
     };
 
@@ -46,24 +50,18 @@ export default function ContactEdit() {
     ) {
       // toast.dismiss(toastLoading);
       toast.success(
-        t('contacts.duplicateEdit', { name: editedName }),
-        {
-          duration: 2000,
-          position: 'top-center',
-        }
+        t('contacts.duplicateEdit', { name: editedName })
       );
       return;
     }
 
-    dispatch(fetchEditContact(updatedContact));
-    // toast.dismiss(toastLoading);
-    toast.success(t('contacts.updated', { name: updatedContact.name }), {
-      duration: 2000,
-      position: 'top-center',
-    });
-    setTimeout(() => {
-      navigate(-1);
-    }, 2200);
+    const result = await dispatch(fetchEditContact(updatedContact));
+    if (!fetchEditContact.fulfilled.match(result)) {
+      return;
+    }
+
+    toast.success(t('contacts.updated', { name: updatedContact.name }));
+    navigate(-1);
   };
 
   return (
@@ -90,7 +88,7 @@ export default function ContactEdit() {
               <Field
                 type="text"
                 name="name"
-                placeholder={`${currentContact.name}`}
+                placeholder={currentContact?.name ?? ''}
               />
               <ErrorMessage name="name" component="b" />
             </label>
@@ -99,14 +97,31 @@ export default function ContactEdit() {
               <Field
                 type="tel"
                 name="phone"
-                placeholder={`${currentContact.phone}`}
+                placeholder={currentContact?.phone ?? ''}
               />
               <ErrorMessage name="phone" component="b" />
+            </label>
+            <label>
+              {t('contacts.contactEmail')}
+              <Field
+                type="email"
+                name="email"
+                placeholder={t('contacts.enterContactEmail')}
+              />
+              <ErrorMessage name="email" component="b" />
+            </label>
+            <label>
+              {t('contacts.contactAvatar')}
+              <Field
+                type="url"
+                name="avatarURL"
+                placeholder={t('contacts.enterContactAvatar')}
+              />
+              <ErrorMessage name="avatarURL" component="b" />
             </label>
             <button type="submit">{t('contacts.confirmChanges')}</button>
           </FormThumb>
         </Formik>
-        <Toaster />
         <ContactEditStyle />
       </Box>
     </HelmetProvider>

@@ -2,16 +2,16 @@ import { Link } from 'react-router-dom';
 import { styled } from 'styled-components';
 
 export const ListItem = styled.div`
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
   min-width: 0;
-  align-items: center;
-  gap: 8px;
+  gap: 8px 12px;
   color: var(--app-text);
   border: 2px outset darkgrey;
-  padding: 7px 8px;
-  border-radius: 14px;
+  padding: 8px;
+  border-radius: 13px;
   background: rgba(202, 202, 202, 0.45);
-  cursor: pointer;
   transition: transform 150ms ease, box-shadow 150ms ease;
 
   &:hover {
@@ -20,18 +20,20 @@ export const ListItem = styled.div`
   }
 
   @media (max-width: 420px) {
-    gap: 6px;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 8px;
     padding: 6px;
   }
 `;
 
 export const ListItemLink = styled(Link)`
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: start;
   min-width: 0;
-  gap: 8px;
-  padding-left: 0;
-  flex: 1;
+  gap: 12px;
+  padding: 0;
   color: var(--app-text);
   text-decoration: none;
 
@@ -39,55 +41,115 @@ export const ListItemLink = styled(Link)`
     color: var(--app-text);
   }
 
-  > svg {
-    width: 17px;
-    height: 17px;
-    flex: 0 0 17px;
-    color: #475569;
+  @media (max-width: 420px) {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 8px;
   }
 
-  > div:last-child {
-    display: flex;
+`;
+
+export const ContactContent = styled.div`
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+`;
+
+export const ContactSummary = styled.div`
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  min-height: 28px;
+  padding-right: 92px;
+
+  @media (max-width: 420px) {
+    padding-right: 76px;
+  }
+`;
+
+export const ContactName = styled.span`
+  display: block;
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  color: midnightblue;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande',
+    'Lucida Sans', Arial, sans-serif;
+  overflow-wrap: anywhere;
+`;
+
+export const ContactDetails = styled.div`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 14px;
+  min-width: 0;
+  padding: 2px 2px 2px 0;
+  border-top: 1px solid rgba(100, 116, 139, 0.45);
+`;
+
+export const ContactDetail = styled.p`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  color: var(--app-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+
+  span {
+    flex: 0 0 auto;
+  }
+
+  b {
     min-width: 0;
-    flex: 1;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  > div:last-child > span {
-    min-width: 0;
-    margin: 0 2px;
-    color: midnightblue;
-    font-size: 15px;
-    font-weight: 700;
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande',
-      'Lucida Sans', Arial, sans-serif;
-    overflow-wrap: anywhere;
-  }
-
-  > div:last-child p {
-    display: block;
-    min-width: 0;
-    margin: 0 2px;
-    color: var(--app-muted);
-    font-size: 12px;
-    font-weight: 600;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-
-  > div:last-child b {
     color: midnightblue;
     overflow-wrap: anywhere;
     word-break: break-word;
   }
 `;
 
+export const ContactNoteEditor = styled.div`
+  display: grid;
+  grid-column: 2;
+  min-width: 0;
+`;
+
+export const ContactNoteField = styled.textarea`
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 22px;
+  padding: 2px 6px;
+  border: 1px solid #64748b;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--app-text);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+  resize: vertical;
+
+  &:focus {
+    border-color: var(--app-accent);
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.7;
+  }
+`;
+
 export const Avatar = styled.span`
   display: grid;
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
   place-items: center;
   overflow: hidden;
   border: 2px outset #64748b;
@@ -103,9 +165,9 @@ export const Avatar = styled.span`
   }
 
   @media (max-width: 420px) {
-    width: 34px;
-    height: 34px;
-    flex-basis: 34px;
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
   }
 `;
 
@@ -120,16 +182,23 @@ export const AvatarInitials = styled.span`
 `;
 
 export const DelBtnItem = styled.button`
-  display: block;
-  font-size: 13px;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  display: inline-flex;
+  height: 24px;
+  min-height: 24px;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
   font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande',
     'Lucida Sans', Arial, sans-serif;
-  flex: 0 0 auto;
-  padding: 2px 8px;
-  height: fit-content;
+  padding: 1px 7px;
+  border: 2px outset darkgrey;
   color: white;
   background-color: black;
-  border-radius: 13px;
+  border-radius: 8px;
   transition: transform 800ms cubic-bezier(0.4, 0, 0.2, 1);
 
   &:hover {
@@ -139,7 +208,11 @@ export const DelBtnItem = styled.button`
   }
 
   @media (max-width: 420px) {
+    top: 6px;
+    right: 6px;
+    height: 22px;
+    min-height: 22px;
     padding: 1px 6px;
-    font-size: 11px;
+    font-size: 10px;
   }
 `;

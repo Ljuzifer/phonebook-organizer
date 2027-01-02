@@ -20,11 +20,12 @@ export const AuthBox = styled.div`
 
 export const AuthLink = styled(NavLink)`
   display: inline-flex;
-  min-height: 40px;
+  min-height: 28px;
   align-items: center;
   justify-content: center;
   font-weight: bold;
-  padding: 4px 8px;
+  padding: 2px 7px;
+  font-size: 12px;
   text-decoration: none;
   border: 2px outset #000;
   border-radius: 22px;

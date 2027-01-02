@@ -10,7 +10,7 @@ body {
 `;
 
 export const HomeBox = styled(Box)`
-  width: min(960px, calc(100% - 32px));
+  width: 100%;
   padding: clamp(20px, 4vw, 40px);
 `;
 

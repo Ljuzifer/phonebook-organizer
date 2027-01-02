@@ -3,6 +3,8 @@ import { register, logIn, logOut, refresh } from './authOperations';
 import toast from 'react-hot-toast';
 import { translate } from 'i18n';
 
+const loginToastId = 'auth-login';
+
 const initialState = {
   user: { name: null, email: null, avatar: null },
   error: null,
@@ -20,33 +22,21 @@ const authSlice = createSlice({
         state.user.name = action.payload.user.name;
         // state.token = action.payload.token;
         state.isLoggedIn = false;
-        toast.success(
-          translate('auth.helloLogin', { name: state.user.name }),
-          {
-          duration: 2800,
-          position: 'top-center',
-          }
-        );
+        toast.success(translate('auth.helloLogin', { name: state.user.name }));
       })
       .addCase(logIn.pending, (state, _) => {
         state.isRefreshing = true;
-        toast.loading(
-          translate('auth.loginWait')
-        );
+        toast.loading(translate('auth.loginWait'), { id: loginToastId });
       })
       .addCase(logIn.fulfilled, (state, action) => {
         state.user = action.payload.user;
         state.token = action.payload.token;
         state.isLoggedIn = true;
-        toast.dismiss();
-        toast.success(translate('auth.hello'), {
-          duration: 2800,
-          position: 'top-right',
-        });
+        toast.success(translate('auth.hello'), { id: loginToastId });
       })
       .addCase(logIn.rejected, (state, action) => {
         state.error = action.payload;
-        toast.dismiss();
+        toast.dismiss(loginToastId);
         alert(translate('auth.error', { error: state.error }));
       })
       .addCase(logOut.fulfilled, state => {

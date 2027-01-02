@@ -7,8 +7,8 @@ export const Search = styled.div`
   input {
     box-sizing: border-box;
     width: 100%;
-    min-height: 42px;
-    padding: 9px 14px;
+    min-height: 34px;
+    padding: 5px 12px;
     border: 1px solid #cbd5e1;
     border-radius: 10px;
     background: #fff;

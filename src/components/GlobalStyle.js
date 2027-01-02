@@ -11,6 +11,7 @@ export const GlobalStyle = createGlobalStyle`
   --app-surface-muted: rgba(144, 144, 144, 0.8);
   --app-border: #64748b;
   --app-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+  --app-content-width: 1200px;
 }
 
 *,
@@ -108,9 +109,9 @@ select:focus-visible {
 
 export const Box = styled.div`
   box-sizing: border-box;
-  width: min(780px, calc(100% - 32px));
+  width: 100%;
   min-width: 0;
-  margin: clamp(16px, 3vw, 24px) auto;
+  margin: clamp(16px, 2vw, 24px) auto;
   padding: clamp(20px, 4vw, 40px);
   height: fit-content;
   border: 4px outset #000;

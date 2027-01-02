@@ -21,17 +21,18 @@ export const NavThumb = styled.nav`
 
 export const NavigationLink = styled(NavLink)`
   display: inline-flex;
-  min-height: 40px;
+  min-height: 28px;
   min-width: 94px;
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  padding: 4px 8px;
-  border: 4px outset #94a3b8;
+  padding: 2px 7px;
+  border: 3px outset #94a3b8;
   border-radius: 8px;
   background-color: #94a3b8;
   color: #1f2937;
   font-weight: 700;
+  font-size: 13px;
   transition:
     transform 180ms ease,
     background-color 180ms ease,

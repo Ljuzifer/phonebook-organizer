@@ -43,12 +43,29 @@ export const fetchDeleteContact = createAsyncThunk(
 
 export const fetchEditContact = createAsyncThunk(
   'contacts/editContact',
-  async ({ name, phone, contactId }, thunkAPI) => {
+  async ({ name, phone, email, avatarURL, contactId }, thunkAPI) => {
     try {
       const response = await axios.patch(`/api/contacts/${contactId}`, {
         name,
         phone,
+        email,
+        avatarURL,
       });
+      return response.data;
+    } catch (e) {
+      return thunkAPI.rejectWithValue(e.message);
+    }
+  }
+);
+
+export const fetchUpdateContactNote = createAsyncThunk(
+  'contacts/updateContactNote',
+  async ({ contactId, note }, thunkAPI) => {
+    try {
+      const response = await axios.patch(
+        `/api/contacts/${contactId}/note`,
+        { note }
+      );
       return response.data;
     } catch (e) {
       return thunkAPI.rejectWithValue(e.message);

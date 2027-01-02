@@ -3,7 +3,7 @@ import { styled } from 'styled-components';
 export const TaskThumb = styled.div`
   display: flex;
   min-width: 0;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   padding: 6px;
   border: 2px outset darkgrey;
@@ -21,7 +21,6 @@ export const TaskThumb = styled.div`
   }
 
   @media (max-width: 420px) {
-    align-items: flex-start;
     gap: 6px;
     padding: 8px;
   }
@@ -31,7 +30,7 @@ export const TaskToggle = styled.label`
   display: flex;
   flex: 1;
   min-width: 0;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   cursor: pointer;
 `;
@@ -55,6 +54,7 @@ export const DelButton = styled.button`
   font-size: 13px;
   font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande',
     'Lucida Sans', Arial, sans-serif;
+  align-self: flex-start;
   margin-left: auto;
   flex: 0 0 auto;
   padding: 2px 8px;

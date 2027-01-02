@@ -4,6 +4,7 @@ import AppBar from './AppBar/AppBar';
 import Spinner from './Spinner/Spinner';
 import { useDispatch } from 'react-redux';
 import { refresh } from 'redux/auth/authOperations';
+import { AppShell } from './Layout.styled';
 
 export default function Layout() {
   const dispatch = useDispatch();
@@ -12,13 +13,11 @@ export default function Layout() {
     dispatch(refresh());
   }, [dispatch]);
   return (
-    <>
-      <div style={{ maxWidth: 1000, margin: '8px auto 0', padding: '0 16px' }}>
-        <AppBar />
-      </div>
+    <AppShell>
+      <AppBar />
       <Suspense fallback={<Spinner />}>
         <Outlet />
       </Suspense>
-    </>
+    </AppShell>
   );
 }

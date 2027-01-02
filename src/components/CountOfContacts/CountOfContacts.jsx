@@ -12,16 +12,15 @@ export default function CountOfContacts() {
   const { t } = useLanguage();
 
   return (
-    <>
-      <ItemsCount>
-        <div>
-          {t('contacts.total')}<b> {totalContacts}</b>
-        </div>{' '}
-        <div>
-          {t('contacts.shown')}
-          <b> {visibleContacts.length}</b>
-        </div>
-      </ItemsCount>
-    </>
+    <ItemsCount>
+      <div>
+        <span>{t('contacts.total')}</span>
+        <b>{totalContacts}</b>
+      </div>
+      <div>
+        <span>{t('contacts.shown')}</span>
+        <b>{visibleContacts.length}</b>
+      </div>
+    </ItemsCount>
   );
 }

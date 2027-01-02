@@ -1,4 +1,53 @@
+import { Link } from 'react-router-dom';
 import { styled } from 'styled-components';
+
+export const ProfileLink = styled(Link)`
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  color: var(--app-text);
+  text-decoration: none;
+
+  &:hover span {
+    text-decoration: underline;
+  }
+
+  &:visited {
+    color: var(--app-text);
+  }
+
+  img {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  span {
+    min-width: 0;
+    max-width: 200px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+`;
+
+export const AvatarFallback = styled.span`
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  place-items: center;
+  border: 1px solid #64748b;
+  border-radius: 50%;
+  background: #dbe4ee;
+  color: midnightblue;
+  font-size: 11px;
+  font-weight: 800;
+`;
 
 export const Wrapper = styled.div`
   display: flex;
@@ -10,14 +59,15 @@ export const Wrapper = styled.div`
 
   button {
     display: inline-flex;
-    min-height: 40px;
+    min-height: 28px;
     align-items: center;
     justify-content: center;
     font-weight: bold;
     line-height: 1;
-    padding: 4px 8px;
+    padding: 2px 8px;
     border: 2px outset #000;
     border-radius: 22px;
+    font-size: 11px;
     text-transform: uppercase;
     background-color: var(--app-surface-muted);
     color: #1f2937;
@@ -33,28 +83,12 @@ export const Wrapper = styled.div`
     }
   }
 
-  p {
-    font-weight: 700;
-    overflow-wrap: anywhere;
-  }
-
-  img {
-    width: 24px;
-    height: 24px;
-    object-fit: cover;
-    border-radius: 50%;
-  }
-
   @media (max-width: 680px) {
     justify-content: flex-start;
     gap: 6px;
 
-    p {
+    ${ProfileLink} span {
       max-width: 100px;
-      margin: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
     button {
@@ -67,12 +101,14 @@ export const Wrapper = styled.div`
   @media (max-width: 420px) {
     gap: 4px;
 
-    img {
+    ${ProfileLink} img,
+    ${AvatarFallback} {
       width: 21px;
       height: 21px;
+      flex-basis: 21px;
     }
 
-    p {
+    ${ProfileLink} span {
       max-width: 76px;
       font-size: 12px;
     }
