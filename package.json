@@ -4,6 +4,7 @@
   "private": true,
   "homepage": "https://ljuzifer.github.io/phonebook-organizer/",
   "dependencies": {
+    "@huggingface/transformers": "^4.4.0",
     "@reduxjs/toolkit": "^1.9.6",
     "@testing-library/jest-dom": "^5.16.3",
     "@testing-library/react": "^12.1.4",

@@ -3,12 +3,15 @@ import { useDispatch } from 'react-redux';
 import { Helmet, HelmetProvider } from 'react-helmet-async';
 import TaskList from 'components/TaskList/TaskList';
 import TaskEditor from 'components/TaskEditor/TaskEditor';
+// import TaskEditor from 'components/TaskEditor/WhisperTaskEditor'; // Disabled for now; kept for later.
 import { TasksGlobalStyle } from './Tasks.styled';
 import { Box } from 'components/GlobalStyle';
 import { fetchTasks } from 'redux/tasks/operations';
+import { useLanguage } from 'i18n';
 
 export default function Tasks() {
   const dispatch = useDispatch();
+  const { t } = useLanguage();
 
   useEffect(() => {
     dispatch(fetchTasks());
@@ -18,7 +21,7 @@ export default function Tasks() {
     <HelmetProvider>
       <Box>
         <Helmet>
-          <title>Your tasks</title>
+          <title>{t('tasks.pageTitle')}</title>
         </Helmet>
 
         <TaskEditor />

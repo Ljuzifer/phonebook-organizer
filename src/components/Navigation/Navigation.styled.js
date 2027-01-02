@@ -1,34 +1,60 @@
 import { NavLink } from 'react-router-dom';
 import { styled } from 'styled-components';
 
-export const NavThumb = styled.nav``;
+export const NavThumb = styled.nav`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+
+  @media (max-width: 680px) {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  @media (max-width: 420px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+`;
 
 export const NavigationLink = styled(NavLink)`
-  display: inline-block;
+  display: inline-flex;
+  min-height: 40px;
+  min-width: 94px;
+  align-items: center;
+  justify-content: center;
   text-decoration: none;
-  padding: 4px;
-  font-weight: 700;
-  // color: midnightblue;
-  color: #1f2937;
-  // border: 4px outset midnightblue;
-    border: 4px outset #94A3B8;
-  // background-color: lightgoldenrodyellow;
-    background-color: #94A3B8;
-  width: 122px;
+  padding: 4px 8px;
+  border: 4px outset #94a3b8;
   border-radius: 8px;
-  padding-left: 8px;
-  padding-right: 8px;
-  /* margin: auto; */
-  margin-right: 13px;
-  transition: transform 800ms cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: #94a3b8;
+  color: #1f2937;
+  font-weight: 700;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+
+  @media (max-width: 680px) {
+    width: 100%;
+    min-width: 0;
+    min-height: 34px;
+    padding: 3px 5px;
+    border-width: 3px;
+    font-size: 13px;
+  }
+
+  @media (max-width: 420px) {
+    font-size: 12px;
+  }
 
   &.active,
-  &:hover,
-  &:focus {
-    // color: lightgoldenrodyellow;
-    color: #F8FAFC;
-    // background-color: midnightblue;
+  &:hover {
+    border-color: #334155;
     background-color: #334155;
-    transform: scale(1.08);
+    color: #fff;
+    transform: scale(1.03);
   }
 `;

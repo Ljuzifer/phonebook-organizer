@@ -7,9 +7,11 @@ import {
   Text,
 } from './TaskItem.styled';
 import { fetchDeleteTask, fetchToggleTask } from 'redux/tasks/operations';
+import { useLanguage } from 'i18n';
 
 export default function TaskItem({ id, text, completed }) {
   const dispatch = useDispatch();
+  const { t } = useLanguage();
   const handleDelete = () => {
     dispatch(fetchDeleteTask(id));
   };
@@ -17,20 +19,21 @@ export default function TaskItem({ id, text, completed }) {
     dispatch(fetchToggleTask({ taskId: id, completed }));
 
   return (
-    <TaskThumb>
+    <TaskThumb $completed={completed}>
       <TaskToggle>
         <Checkbox
           type="checkbox"
           checked={completed}
           onChange={handleToggle}
-          aria-label={`Mark task "${text}" as ${
-            completed ? 'incomplete' : 'complete'
-          }`}
+          aria-label={t('tasks.toggleComplete', {
+            task: text,
+            state: t(completed ? 'tasks.incomplete' : 'tasks.complete'),
+          })}
         />
         <Text $completed={completed}>{text}</Text>
       </TaskToggle>
       <DelButton type="button" onClick={handleDelete}>
-        Delete
+        {t('tasks.delete')}
       </DelButton>
     </TaskThumb>
   );

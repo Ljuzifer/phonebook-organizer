@@ -12,74 +12,90 @@ body{
 `;
 
 export const FormThumb = styled(Form)`
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 13px;
-  background-color: rgba(202, 202, 202, 0.8);
-  width: 480px;
+  gap: 16px;
+  width: min(480px, 100%);
   margin: auto;
-  border: 2px outset black;
+  padding: clamp(16px, 4vw, 24px);
+  border: 2px outset #000;
   border-radius: 13px;
-  padding: 20px 28px;
-  margin-bottom: 28px;
+  background-color: var(--app-surface);
+  margin-bottom: 24px;
 
   button {
-    font-weight: bold;
-    margin-bottom: 28px;
+    min-height: 42px;
     padding: 4px 8px;
+    border: 2px outset #333;
     border-radius: 22px;
+    background-color: var(--app-surface-muted);
+    color: #1f2937;
+    font-weight: bold;
     text-transform: uppercase;
-    background-color: rgba(144, 144, 144, 0.8);
-  }
 
-  button:hover,
-  button:focus {
-    background-color: black;
-    color: white;
+    &:hover:not(:disabled) {
+      background-color: #1f2937;
+      color: white;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
   }
 
   label {
+    display: grid;
+    gap: 7px;
+    color: var(--app-text);
     font-style: oblique;
     font-weight: 500;
-    margin-bottom: 13px;
 
     b {
       font-size: 13px;
       font-style: normal;
       font-weight: 500;
-      color: darkred;
-      text-transform: lowercase;
+      color: #b42318;
     }
 
     input {
-      margin-top: 8px;
       width: 100%;
+      min-width: 0;
       padding: 2px 13px;
+      border: 1px solid #64748b;
       border-radius: 13px;
-      outline: none;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--app-text);
       text-align: center;
-      /* background-color: rgba(255, 255, 255, 0); */
+
+      &:focus {
+        border-color: var(--app-accent);
+      }
     }
   }
 `;
 
 export const GoBackLink = styled(Link)`
   display: flex;
+  box-sizing: border-box;
+  width: min(780px, calc(100% - 32px));
+  min-height: 52px;
   align-items: center;
   justify-content: center;
   text-decoration: none;
+  gap: 8px;
   color: midnightblue;
-  margin: 22px auto;
-  padding: 10px;
-  width: 780px;
-  height: fit-content;
+  margin: 18px auto;
+  padding: 10px 16px;
   border: 4px outset #000;
   border-radius: 13px;
   background-color: rgba(119, 136, 153, 0.8);
-  font-size: 22px;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+  font-size: clamp(15px, 3vw, 18px);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1.02em;
+  letter-spacing: 0.08em;
 
   &.active {
     color: midnightblue;
@@ -88,11 +104,10 @@ export const GoBackLink = styled(Link)`
   svg {
     width: 32px;
     height: 32px;
-    margin-right: 8px;
+    flex: 0 0 auto;
   }
 
-  &:hover,
-  &:focus {
+  &:hover {
     background-color: rgba(119, 136, 153, 0.2);
   }
   /* h3 {

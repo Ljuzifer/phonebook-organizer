@@ -10,6 +10,7 @@ import { toast, Toaster } from 'react-hot-toast';
 import { Box } from 'components/GlobalStyle';
 import { ContactEditStyle, FormThumb, GoBackLink } from './ContactEdit.styled';
 import { contactSchema } from 'schemas/contactSchema';
+import { useLanguage } from 'i18n';
 
 export default function ContactEdit() {
   const dispatch = useDispatch();
@@ -18,6 +19,7 @@ export default function ContactEdit() {
   const backLocationRef = useRef(location.state?.from ?? '/');
   const { contactId } = useParams();
   const allContacts = useSelector(selectContacts);
+  const { t } = useLanguage();
 
   const currentContact = allContacts.find(contact => contact._id === contactId);
   const withoutCurrentContact = allContacts.filter(
@@ -44,7 +46,7 @@ export default function ContactEdit() {
     ) {
       // toast.dismiss(toastLoading);
       toast.success(
-        `Oops! ${editedName} is already exists!!! Please change it...`,
+        t('contacts.duplicateEdit', { name: editedName }),
         {
           duration: 2000,
           position: 'top-center',
@@ -55,7 +57,7 @@ export default function ContactEdit() {
 
     dispatch(fetchEditContact(updatedContact));
     // toast.dismiss(toastLoading);
-    toast.success(`Contact of ${updatedContact.name} is updated!`, {
+    toast.success(t('contacts.updated', { name: updatedContact.name }), {
       duration: 2000,
       position: 'top-center',
     });
@@ -67,15 +69,15 @@ export default function ContactEdit() {
   return (
     <HelmetProvider>
       <GoBackLink to={backLocationRef.current}>
-        <RiArrowLeftCircleFill /> Go back
+        <RiArrowLeftCircleFill /> {t('contacts.back')}
       </GoBackLink>
 
       <Box>
         <Helmet>
-          <title>Edit contact</title>
+          <title>{t('contacts.editTitle')}</title>
         </Helmet>
 
-        <h2>Let's edit your contact</h2>
+        <h2>{t('contacts.editHeading')}</h2>
 
         <Formik
           initialValues={initialValues}
@@ -84,7 +86,7 @@ export default function ContactEdit() {
         >
           <FormThumb>
             <label>
-              Contact's name
+              {t('contacts.contactName')}
               <Field
                 type="text"
                 name="name"
@@ -93,7 +95,7 @@ export default function ContactEdit() {
               <ErrorMessage name="name" component="b" />
             </label>
             <label>
-              Contact's phone
+              {t('contacts.contactPhone')}
               <Field
                 type="tel"
                 name="phone"
@@ -101,7 +103,7 @@ export default function ContactEdit() {
               />
               <ErrorMessage name="phone" component="b" />
             </label>
-            <button type="submit">Confirm changes</button>
+            <button type="submit">{t('contacts.confirmChanges')}</button>
           </FormThumb>
         </Formik>
         <Toaster />

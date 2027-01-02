@@ -1,17 +1,23 @@
 import styled from 'styled-components';
 
 export const Search = styled.div`
-  input {
-    margin-top: 8px;
-    margin-bottom: 22px;
-    width: 480px;
-    padding: 2px 13px;
-    border-radius: 13px;
-    text-align: center;
-    outline: none;
-  }
+  width: min(480px, 100%);
+  margin: 0 auto 18px;
 
-  ::placeholder {
+  input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--app-text);
     text-align: center;
+
+    &::placeholder {
+      color: #64748b;
+      text-align: center;
+    }
   }
 `;

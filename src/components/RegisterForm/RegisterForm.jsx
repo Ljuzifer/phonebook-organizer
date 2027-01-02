@@ -4,17 +4,22 @@ import { useDispatch } from 'react-redux';
 import { register } from 'redux/auth/authOperations';
 import { FormThumb } from './RegisterForm.styled';
 import { Link, useNavigate } from 'react-router-dom';
+import { useLanguage } from 'i18n';
 // import LoadingSpinnerComponent from 'react-spinners-components';
-
-const formSchema = Yup.object({
-  name: Yup.string().required('Must be filled'),
-  email: Yup.string().email().required('Must be filled'),
-  password: Yup.string().min(8).required('Must be filled'),
-});
 
 export default function RegisterForm() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { t } = useLanguage();
+  const formSchema = Yup.object({
+    name: Yup.string().required(t('validation.required')),
+    email: Yup.string()
+      .email(t('validation.email'))
+      .required(t('validation.required')),
+    password: Yup.string()
+      .min(8, t('validation.passwordMin'))
+      .required(t('validation.required')),
+  });
 
   // const handleSubmit = e => {
   //   e.preventDefault();
@@ -33,9 +38,9 @@ export default function RegisterForm() {
 
   return (
     <>
-      <h2>Registration Form</h2>
+      <h2>{t('auth.registerHeading')}</h2>
       <h5>
-        Have an account already? <Link to="/login">Sign Up</Link> please!
+        {t('auth.haveAccount')} <Link to="/login">{t('auth.loginLink')}</Link>
       </h5>
       <Formik
         initialValues={initialValues}
@@ -54,25 +59,25 @@ export default function RegisterForm() {
       >
         <FormThumb autoComplete="off">
           <label name="name">
-            Username
-            <Field type="text" name="name" placeholder="Enter your name" />
+            {t('auth.username')}
+            <Field type="text" name="name" placeholder={t('auth.enterName')} />
             <ErrorMessage name="name" component="b" />
           </label>
           <label name="email">
-            Email
-            <Field type="email" name="email" placeholder="Enter your email" />
+            {t('auth.email')}
+            <Field type="email" name="email" placeholder={t('auth.enterEmail')} />
             <ErrorMessage name="email" component="b" />
           </label>
           <label name="password">
-            Password
+            {t('auth.password')}
             <Field
               type="password"
               name="password"
-              placeholder="Enter your password"
+              placeholder={t('auth.enterPassword')}
             />
             <ErrorMessage name="password" component="b" />
           </label>
-          <button type="submit">Register</button>
+          <button type="submit">{t('auth.register')}</button>
         </FormThumb>
       </Formik>
     </>

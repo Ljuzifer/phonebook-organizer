@@ -4,19 +4,21 @@ import {
   selectVisibleContacts,
 } from 'redux/contacts/selectors';
 import { ItemsCount } from './CountOfContacts.styled';
+import { useLanguage } from 'i18n';
 
 export default function CountOfContacts() {
   const visibleContacts = useSelector(selectVisibleContacts);
   const totalContacts = useSelector(selectTotalContacts);
+  const { t } = useLanguage();
 
   return (
     <>
       <ItemsCount>
         <div>
-          Total contacts:<b> {totalContacts}</b>
+          {t('contacts.total')}<b> {totalContacts}</b>
         </div>{' '}
         <div>
-          Shown contacts:
+          {t('contacts.shown')}
           <b> {visibleContacts.length}</b>
         </div>
       </ItemsCount>

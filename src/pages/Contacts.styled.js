@@ -7,8 +7,17 @@ body{
 }`;
 
 export const ContactsDesk = styled.div`
-  /* @media (min-width: 1280px) {
-    display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 24px;
+
+  > div {
+    min-width: 0;
+  }
+
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
-  } */
+  }
 `;

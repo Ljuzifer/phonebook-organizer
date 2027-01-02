@@ -3,30 +3,43 @@ import { styled } from 'styled-components';
 
 export const AuthBox = styled.div`
   display: flex;
-  gap: 13px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+
+  @media (max-width: 680px) {
+    justify-content: center;
+
+    a {
+      min-height: 34px;
+      padding: 3px 7px;
+      font-size: 11px;
+    }
+  }
 `;
 
 export const AuthLink = styled(NavLink)`
-  gap: 13px;
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
   font-weight: bold;
-  /* margin-bottom: 28px; */
   padding: 4px 8px;
   text-decoration: none;
   border: 2px outset #000;
   border-radius: 22px;
   text-transform: uppercase;
-  background-color: rgba(144, 144, 144, 0.8);
-  transition: transform 800ms cubic-bezier(0.4, 0, 0.2, 1);
-
-  &:visited {
-    color: black;
-  }
+  background-color: var(--app-surface-muted);
+  color: #1f2937;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
 
   &.active,
-  &:hover,
-  &:focus {
-    background-color: black;
+  &:hover {
+    background-color: #1f2937;
     color: white;
-    transform: scale(1.1);
+    transform: scale(1.04);
   }
 `;

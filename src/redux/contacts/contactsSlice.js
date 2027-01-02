@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { toast } from 'react-hot-toast';
+import { translate } from 'i18n';
 import {
   fetchAddContact,
   fetchContacts,
@@ -29,7 +30,7 @@ const handleFulfilled = (state, action) => {
   state.items = action.payload;
 
   // toast.dismiss(toastLoading);
-  toast.success('You`ve got this!', {
+  toast.success(translate('common.success'), {
     duration: 2800,
     position: 'top-center',
   });
@@ -40,7 +41,7 @@ const handleRejected = (state, action) => {
   state.error = action.payload;
 
   // toast.dismiss(toastLoading);
-  toast.error(state.error, {
+  toast.error(state.error || translate('common.error'), {
     duration: 2800,
     position: 'top-center',
   });
@@ -57,7 +58,7 @@ const handleAddFulfilled = (state, action) => {
   // };
 
   // toast.dismiss(toastLoading);
-  toast.success('Contact is added!', {
+  toast.success(translate('contacts.added'), {
     duration: 2800,
     position: 'top-center',
   });
@@ -71,7 +72,7 @@ const handleDeleteFulfilled = (state, action) => {
   state.items = state.items.filter(item => item._id !== action.payload._id);
 
   // toast.dismiss(toastLoading);
-  toast.success('Contact is deleted!', {
+  toast.success(translate('contacts.deleted'), {
     duration: 2800,
     position: 'top-center',
   });

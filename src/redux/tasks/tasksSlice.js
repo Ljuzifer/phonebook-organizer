@@ -1,5 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import toast from 'react-hot-toast';
+import { translate } from 'i18n';
 import {
   fetchAddTask,
   fetchDeleteTask,
@@ -22,7 +23,7 @@ const handleFulfilled = (state, action) => {
   state.error = null;
   state.items = action.payload;
 
-  toast.success('You`ve got this!', {
+  toast.success(translate('common.success'), {
     duration: 2800,
     position: 'top-center',
   });
@@ -32,7 +33,7 @@ const handleRejected = (state, action) => {
   state.isLoading = false;
   state.error = action.payload;
 
-  toast.error(state.error, {
+  toast.error(state.error || translate('common.error'), {
     duration: 2800,
     position: 'top-center',
   });
@@ -43,7 +44,7 @@ const handleAddFulfilled = (state, action) => {
   state.error = null;
   state.items.push(action.payload);
 
-  toast.success('Task is added!', {
+  toast.success(translate('tasks.added'), {
     duration: 2800,
     position: 'top-center',
   });
@@ -55,7 +56,7 @@ const handleDeleteFulfilled = (state, action) => {
 
   state.items = state.items.filter(item => item._id !== action.payload._id);
 
-  toast.success('Task is deleted!', {
+  toast.success(translate('tasks.deleted'), {
     duration: 2800,
     position: 'top-center',
   });
@@ -69,10 +70,13 @@ const handleToggleFulfilled = (state, action) => {
     task.completed = action.payload.completed;
   }
 
-  toast.success(task.completed ? 'Task is completed!' : 'Task is incomplete!', {
+  toast.success(
+    translate(task.completed ? 'tasks.completedToast' : 'tasks.incompleteToast'),
+    {
     duration: 2800,
     position: 'top-center',
-  });
+    }
+  );
 };
 
 const tasksSlice = createSlice({

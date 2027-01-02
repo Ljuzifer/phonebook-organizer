@@ -3,14 +3,19 @@ import { useDispatch } from 'react-redux';
 import * as Yup from 'yup';
 import { logIn } from 'redux/auth/authOperations';
 import { FormThumb } from './LoginForm.styled';
-
-const formSchema = Yup.object({
-  email: Yup.string().email().required('Must be filled'),
-  password: Yup.string().min(8).required('Must be filled'),
-});
+import { useLanguage } from 'i18n';
 
 export const LoginForm = () => {
   const dispatch = useDispatch();
+  const { t } = useLanguage();
+  const formSchema = Yup.object({
+    email: Yup.string()
+      .email(t('validation.email'))
+      .required(t('validation.required')),
+    password: Yup.string()
+      .min(8, t('validation.passwordMin'))
+      .required(t('validation.required')),
+  });
 
   const initialValues = { email: '', password: '' };
 
@@ -29,20 +34,20 @@ export const LoginForm = () => {
     >
       <FormThumb autoComplete="off">
         <label>
-          Email
-          <Field type="email" name="email" placeholder="Enter your email" />
+          {t('auth.email')}
+          <Field type="email" name="email" placeholder={t('auth.enterEmail')} />
           <ErrorMessage name="email" component="b" />
         </label>
         <label>
-          Password
+          {t('auth.password')}
           <Field
             type="password"
             name="password"
-            placeholder="Enter your password"
+            placeholder={t('auth.enterPassword')}
           />
           <ErrorMessage name="password" component="b" />
         </label>
-        <button type="submit">Log In</button>
+        <button type="submit">{t('nav.login')}</button>
       </FormThumb>
     </Formik>
   );

@@ -1,12 +1,13 @@
 import * as Yup from 'yup';
+import { translate } from 'i18n';
 
 export const contactSchema = Yup.object().shape({
   name: Yup.string()
     .matches(
       /^[a-zA-Za-яА-Я]+(([' -][a-zA-Za-яА-Я ])?[a-zA-Za-яА-Я]*)*$/,
-      'Wrong name format'
+      () => translate('validation.nameFormat')
     )
-    .required('Must be filled'),
+    .required(() => translate('validation.required')),
   phone: Yup.string(),
   // .matches(
   //   /^\+?\d{1,4}?[-.\s]?\(?\d{1,3}?\)?[-.\s]?\d{1,4}[-.\s]?\d{1,4}[-.\s]?\d{1,9}$/,

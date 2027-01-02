@@ -5,6 +5,7 @@ import { selectContacts } from 'redux/contacts/selectors';
 import { fetchAddContact } from 'redux/contacts/operations';
 import { FormThumb } from './ContactForm.styled';
 import { contactSchema } from 'schemas/contactSchema';
+import { useLanguage } from 'i18n';
 
 // const formSchema = Yup.object().shape({
 //   name: Yup.string()
@@ -24,6 +25,7 @@ import { contactSchema } from 'schemas/contactSchema';
 export default function ContactForm() {
   const dispatch = useDispatch();
   const contacts = useSelector(selectContacts);
+  const { t } = useLanguage();
 
   const initialValues = { name: '', phone: '' };
 
@@ -39,7 +41,7 @@ export default function ContactForm() {
             contact => contact.name.toLowerCase() === enteredName.toLowerCase()
           )
         ) {
-          alert(`${enteredName} is already in contacts.`);
+          alert(t('contacts.duplicate', { name: enteredName }));
           return;
         }
 
@@ -49,18 +51,18 @@ export default function ContactForm() {
     >
       <FormThumb>
         <label>
-          Name
-          <Field name="name" placeholder="Enter name" />
+          {t('contacts.name')}
+          <Field name="name" placeholder={t('contacts.enterName')} />
           <ErrorMessage name="name" component="b" />
         </label>
 
         <label>
-          Phone
-          <Field type="tel" name="phone" placeholder="Enter phone number" />
+          {t('contacts.phone')}
+          <Field type="tel" name="phone" placeholder={t('contacts.enterPhone')} />
           <ErrorMessage name="phone" component="b" />
         </label>
 
-        <button type="submit">Add contact</button>
+        <button type="submit">{t('contacts.add')}</button>
       </FormThumb>
     </Formik>
   );

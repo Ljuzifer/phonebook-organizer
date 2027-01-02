@@ -11,11 +11,13 @@ import { fetchContacts } from 'redux/contacts/operations';
 import { selectTotalContacts } from 'redux/contacts/selectors';
 import { Box } from 'components/GlobalStyle';
 import { ContactsGlobalStyle, ContactsDesk } from './Contacts.styled';
+import { useLanguage } from 'i18n';
 // import { Toaster } from 'react-hot-toast';
 
 export default function Contacts() {
   const dispatch = useDispatch();
   const totalContacts = useSelector(selectTotalContacts);
+  const { t } = useLanguage();
 
   useEffect(() => {
     dispatch(fetchContacts());
@@ -25,18 +27,18 @@ export default function Contacts() {
     <HelmetProvider>
       <Box>
         <Helmet>
-          <title>Your contacts</title>
+          <title>{t('contacts.pageTitle')}</title>
         </Helmet>
 
-        <h1>Phonebook-Organizer</h1>
+        <h1>{t('contacts.appTitle')}</h1>
         <ContactsDesk>
           <ContactForm />
           <div>
-            <h2>Contacts</h2>
+            <h2>{t('contacts.heading')}</h2>
             <CountOfContacts />
             <Filter />
             {totalContacts === 0 ? (
-              <Message message="Oops! Contact's list is empty..." />
+              <Message message={t('contacts.empty')} />
             ) : (
               <ContactList />
             )}

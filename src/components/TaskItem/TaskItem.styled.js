@@ -2,18 +2,28 @@ import { styled } from 'styled-components';
 
 export const TaskThumb = styled.div`
   display: flex;
+  min-width: 0;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  padding: 6px;
   border: 2px outset darkgrey;
-  padding: 2px;
   border-radius: 18px;
-  transition: transform 800ms cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(202, 202, 202, 0.45);
+  transition: transform 150ms ease, box-shadow 150ms ease;
 
   &:hover {
-    transform: scale(1.04);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+
     b {
-    color: #475569;
+      color: ${({ $completed }) => ($completed ? '#475569' : 'midnightblue')};
     }
+  }
+
+  @media (max-width: 420px) {
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px;
   }
 `;
 
@@ -27,6 +37,7 @@ export const TaskToggle = styled.label`
 `;
 
 export const Text = styled.b`
+  min-width: 0;
   text-align: initial;
   margin-top: 0;
   margin-bottom: 0;
@@ -45,6 +56,7 @@ export const DelButton = styled.button`
   font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande',
     'Lucida Sans', Arial, sans-serif;
   margin-left: auto;
+  flex: 0 0 auto;
   padding: 2px 8px;
   color: white;
   background-color: black;

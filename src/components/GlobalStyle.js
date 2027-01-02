@@ -2,9 +2,27 @@ import { styled, createGlobalStyle } from 'styled-components';
 import 'modern-normalize';
 
 export const GlobalStyle = createGlobalStyle`
+:root {
+  --app-text: #172033;
+  --app-muted: #475569;
+  --app-accent: #475569;
+  --app-accent-hover: #1f2937;
+  --app-surface: rgba(202, 202, 202, 0.84);
+  --app-surface-muted: rgba(144, 144, 144, 0.8);
+  --app-border: #64748b;
+  --app-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  background-color: whitesmoke;
+  min-width: 320px;
+  background-color: #dbe4ee;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
@@ -14,10 +32,11 @@ body {
   background-repeat: no-repeat;
   background-size: cover;
   background-attachment: fixed;
-  overflow-x: hidden;
+  overflow-x: clip;
 
   scroll-behavior: smooth;
-  transition: 2500ms;
+  color: var(--app-text);
+  transition: background-color 250ms ease, color 250ms ease;
 
   &::-webkit-scrollbar {
     appearance: none;
@@ -51,6 +70,15 @@ p {
   font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.2;
+}
+
 ul {
   margin: 0;
   padding: 0;
@@ -59,17 +87,36 @@ ul {
 
 button {
   cursor: pointer;
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(14, 116, 144, 0.55);
+  outline-offset: 2px;
 }
 `;
 
 export const Box = styled.div`
-  margin: 22px auto;
-  padding: 40px;
-  width: 780px;
+  box-sizing: border-box;
+  width: min(780px, calc(100% - 32px));
+  min-width: 0;
+  margin: clamp(16px, 3vw, 24px) auto;
+  padding: clamp(20px, 4vw, 40px);
   height: fit-content;
   border: 4px outset #000;
   border-radius: 13px;
   background-color: rgba(119, 136, 153, 0.8);
+  box-shadow: var(--app-shadow);
   text-align: center;
   /* animation: start 2s;
 
@@ -85,19 +132,18 @@ export const Box = styled.div`
   h1,
   h2,
   h3 {
-    color: midnightblue;
+    max-width: 100%;
+    margin: 0 auto 28px;
+    padding: 4px 8px;
     border: 4px outset midnightblue;
-    background-color: lightgoldenrodyellow;
-    max-width: max-content;
     border-radius: 8px;
-    padding-left: 8px;
-    padding-right: 8px;
-    margin: auto;
-    margin-bottom: 28px;
+    background-color: lightgoldenrodyellow;
+    color: midnightblue;
+    overflow-wrap: anywhere;
   }
 
   b {
-    color: #000;
+    color: var(--app-text);
     // color: midnightblue;
     font-size: 15px;
   }
