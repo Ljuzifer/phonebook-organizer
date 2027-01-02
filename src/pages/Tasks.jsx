@@ -24,6 +24,7 @@ export default function Tasks() {
           <title>{t('tasks.pageTitle')}</title>
         </Helmet>
 
+        <h1>{t('tasks.heading')}</h1>
         <TaskEditor />
         <TaskList />
         <TasksGlobalStyle />

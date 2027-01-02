@@ -143,6 +143,12 @@ export const Box = styled.div`
     overflow-wrap: anywhere;
   }
 
+  > h1 {
+    width: max-content;
+    font-size: clamp(24px, 4vw, 34px);
+    letter-spacing: 0.03em;
+  }
+
   b {
     color: var(--app-text);
     // color: midnightblue;
